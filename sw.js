@@ -2,7 +2,7 @@
 importScripts('assets/js/pwa-shell-rules.js');
 
 var CACHE_PREFIX = 'music-shell-';
-var CACHE_NAME = 'music-shell-v59';
+var CACHE_NAME = 'music-shell-v60';
 
 var PRECACHE_URLS = [
   'assets/css/critical.css',
@@ -10,6 +10,7 @@ var PRECACHE_URLS = [
   'assets/css/main.css',
   'assets/js/app.min.js',
   'assets/js/demo.min.js',
+  'favicon.svg',
   'favicon.ico',
   'favicon-16x16.png',
   'favicon-32x32.png',

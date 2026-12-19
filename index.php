@@ -155,6 +155,7 @@ header('Last-Modified: ' . gmdate('D, d M Y H:i:s \G\M\T', time()));
   $themePaletteJsVer = @filemtime(__DIR__ . '/assets/js/theme-palette.js') ?: time();
   $appJsVer = @filemtime(__DIR__ . '/assets/js/app.js') ?: time();
   $appMinJsVer = @filemtime(__DIR__ . '/assets/js/app.min.js') ?: time();
+  $faviconVer = @filemtime(__DIR__ . '/favicon.svg') ?: time();
   $httpHost = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
   // Lando: unminified theme-palette.js + app.js. Production: single app.min.js (palette is bundled).
   $loadUnminifiedAppJs = (strpos($httpHost, '.lndo.site') !== false);
@@ -180,10 +181,11 @@ header('Last-Modified: ' . gmdate('D, d M Y H:i:s \G\M\T', time()));
   <title><?= htmlspecialchars($appTitle) ?></title>
   
   <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=<?= (int) $faviconVer ?>">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=<?= (int) $faviconVer ?>">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=<?= (int) $faviconVer ?>">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=<?= (int) $faviconVer ?>">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=<?= (int) $faviconVer ?>">
   <link rel="manifest" href="site.webmanifest.php">
   
   <!-- Preload the app script. Fonts are the system stack in CSS, so nothing is fetched from Google. -->
