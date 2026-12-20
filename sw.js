@@ -2,7 +2,7 @@
 importScripts('assets/js/pwa-shell-rules.js');
 
 var CACHE_PREFIX = 'music-shell-';
-var CACHE_NAME = 'music-shell-v60';
+var CACHE_NAME = 'music-shell-v66';
 
 var PRECACHE_URLS = [
   'assets/css/critical.css',
@@ -13,10 +13,7 @@ var PRECACHE_URLS = [
   'favicon.svg',
   'favicon.ico',
   'favicon-16x16.png',
-  'favicon-32x32.png',
-  'apple-touch-icon.png',
-  'android-chrome-192x192.png',
-  'android-chrome-512x512.png'
+  'favicon-32x32.png'
 ];
 
 self.addEventListener('install', function (event) {

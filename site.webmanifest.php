@@ -36,13 +36,21 @@ if (file_exists($settingsFile)) {
     }
 }
 
+// Bust immutable CDN/browser cache when install icons change (same ?v= as index.php apple-touch).
+$installIconVer = @filemtime(__DIR__ . '/android-chrome-512x512.png');
+if ($installIconVer === false) {
+    $installIconVer = time();
+}
+$installIconQuery = '?v=' . (int) $installIconVer;
+
 $manifest = [
     'name' => $title,
     'short_name' => $title,
     'description' => $metaDescription,
     'icons' => [
-        [ 'src' => 'android-chrome-192x192.png', 'sizes' => '192x192', 'type' => 'image/png' ],
-        [ 'src' => 'android-chrome-512x512.png', 'sizes' => '512x512', 'type' => 'image/png' ],
+        [ 'src' => 'android-chrome-192x192.png' . $installIconQuery, 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ],
+        [ 'src' => 'android-chrome-512x512.png' . $installIconQuery, 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ],
+        [ 'src' => 'apple-touch-icon.png' . $installIconQuery, 'sizes' => '180x180', 'type' => 'image/png', 'purpose' => 'any' ],
     ],
     'theme_color' => '#1a1a1a',
     'background_color' => '#ffffff',
